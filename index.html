@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>JARVIS AI</title>
+<style>
+* {box-sizing:border-box}
+body {
+  margin:0; background:#07111f; color:#eaf6ff;
+  font-family:Arial,sans-serif; text-align:center;
+  padding:25px 16px;
+}
+h1 {letter-spacing:7px;color:#43caff}
+.circle {
+  width:210px;height:210px;border-radius:50%;
+  border:2px solid #28baff;
+  box-shadow:0 0 35px #087cbb;
+  margin:65px auto 25px;
+  display:grid;place-items:center;
+  font-size:25px;color:#55d5ff;
+}
+button,input {
+  padding:15px;border-radius:12px;
+  border:1px solid #238ac0;background:#10283e;
+  color:white;font-size:16px;
+}
+input {width:70%}
+button {cursor:pointer;margin:5px}
+#answer {margin:25px auto;max-width:400px}
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S</h1>
+<p>PERSONAL AI ASSISTANT</p>
+
+<div class="circle" id="status">JARVIS</div>
+
+<p id="answer">Assalomu alaykum. Sizni eshitaman.</p>
+
+<input id="command" placeholder="Buyruq yozing...">
+<button onclick="send()">Yuborish</button>
+<br>
+<button onclick="listen()">🎙 Gapirish</button>
+
+<script>
+function reply(text) {
+ document.getElementById("answer").textContent=text;
+ if ("speechSynthesis" in window) {
+   speechSynthesis.cancel();
+   speechSynthesis.speak(
+     new SpeechSynthesisUtterance(text)
+   );
+ }
+}
+function send() {
+ let cmd=document.getElementById("command").value.toLowerCase();
+ if(cmd.includes("salom")) reply("Assalomu alaykum. Eshitaman.");
+ else if(cmd.includes("vaqt")) reply("Hozirgi vaqt: "+new Date().toLocaleTimeString("uz-UZ"));
+ else if(cmd.includes("sana")) reply("Bugungi sana: "+new Date().toLocaleDateString("uz-UZ"));
+ else if(cmd.includes("isming")) reply("Mening ismim JARVIS.");
+ else reply("Bu buyruqni hali o‘rganmadim.");
+}
+function listen() {
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR) {reply("Ovoz tanish bu brauzerda mavjud emas.");return;}
+ const r=new SR();
+ r.lang="uz-UZ";
+ r.onresult=e=>{
+ document.getElementById("command").value=e.results[0][0].transcript;
+ send();
+ };
+ r.start();
+}
+</script>
+</body>
+  </html>
